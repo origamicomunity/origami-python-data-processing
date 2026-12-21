@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf-8"))
-MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes", "4": "documentos"}
+MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes", "4": "documentos", "5": "consultas"}
 PASOS = {u: (u+".1", u+".2", u+".3", u) for u in MODULOS}
 ARCHIVOS = {"fuentes":"centro/fuentes.py", "explorar":"explorar.py",
             "inicio":"muestras/inicio.json", "csv":"fuentes/talleres.csv",
@@ -20,6 +20,7 @@ for nombre in ("__init__", "agenda", "colecciones", "tareas", "archivos", "boved
 NUEVOS = {"normalizacion":"centro/normalizacion.py", "limpiar":"limpiar.py", "turno02":"fuentes/turno.csv"}
 LOTES = {"lotes":"centro/lotes.py", "validar":"validar.py", "reenvio03":"fuentes/reenvio.csv"}
 DOCUMENTOS = {"documentos":"centro/documentos.py", "documentar":"documentar.py"}
+CONSULTAS = {"consultas":"centro/consultas.py", "consultar":"consultar.py"}
 
 
 def copiar(copia, archivos):
@@ -58,6 +59,20 @@ def probar(copia, paso, lab):
         salida = ejecutar(copia,"labs/"+lab+".py")
         if salida != LABS[lab]:
             raise ValueError(f"Esperaba {LABS[lab]!r}. Recibí {salida[:180]!r}.")
+        return
+    if paso.startswith("5"):
+        if ejecutar(copia, "pruebas_consultas.py", paso):
+            raise ValueError("Devuelve resultados y deja la impresión para consultar.py.")
+        if paso == "5":
+            salida = ejecutar(copia, "consultar.py", "consulta", "virtual", "inicial", "2", "500")
+            if salida.splitlines() != [
+                "T01 · 180 × 2 = 360 MXN · Con cupo · Dentro del presupuesto",
+                "  POL-P v03 · Acceso",
+                "T02 · 300 × 2 = 600 MXN · Con cupo · Supera el presupuesto",
+                "  POL-A v01 · Acceso",
+                "Recomendadas · T01"
+            ]:
+                raise ValueError("Verifica las dos cotizaciones, sus políticas y la recomendación con 500 MXN.")
         return
     if paso.startswith("4"):
         if ejecutar(copia, "pruebas_documentos.py", paso):
@@ -116,7 +131,7 @@ def main(args):
     unidad = args[0].split(".")[0] if args else ""
     pasos_unidad = PASOS.get(unidad, ())
     if not lab and (len(args)!=1 or args[0] not in (*pasos_unidad,"entorno")):
-        raise ValueError("Usa python comprobar.py entorno, un reto (por ejemplo 4.1), una misión (1 a 4) o lab 04.1 … 04.8 / extra04.")
+        raise ValueError("Usa python comprobar.py entorno, un reto (por ejemplo 5.1), una misión (1 a 5) o lab 05.1 … 05.8 / extra05.")
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.is_file() else {}
     with TemporaryDirectory() as d:
         copia=Path(d)
@@ -125,6 +140,9 @@ def main(args):
             archivos = ARCHIVOS | {"normalizacion": NUEVOS["normalizacion"]} | LOTES
         if unidad == "4":
             archivos = ARCHIVOS | {"normalizacion": NUEVOS["normalizacion"], "lotes": LOTES["lotes"]} | DOCUMENTOS
+        if unidad == "5":
+            archivos = ARCHIVOS | {"normalizacion": NUEVOS["normalizacion"], "lotes": LOTES["lotes"],
+                                   "documentos": DOCUMENTOS["documentos"]} | CONSULTAS
         if lab:
             archivos = {lab:"labs/"+lab+".py"}
         huellas=copiar(copia,archivos)

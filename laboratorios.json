@@ -34,5 +34,14 @@
   "04.6": "B DOC-2\nA DOC-1",
   "04.7": "nueva\nnueva\nrepetida",
   "04.8": "POL-D\nsin taller\nrevisar",
-  "extra04": "L1 G-A 01 Presenta tu pase.\nL2 G-B 02 Presenta tu pase.\n2 1"
+  "extra04": "L1 G-A 01 Presenta tu pase.\nL2 G-B 02 Presenta tu pase.\n2 1",
+  "05.1": "virtual / nivel uno / 3",
+  "05.2": "3",
+  "05.3": "T13",
+  "05.4": "['T21']\n[]",
+  "05.5": "T08 2",
+  "05.6": "125 × 3 = 375 MXN",
+  "05.7": "False True\nTrue False",
+  "05.8": "T01 POL-P",
+  "extra05": "599 / T01,T02 / T01\n600 / T01,T02 / T01,T02"
 }

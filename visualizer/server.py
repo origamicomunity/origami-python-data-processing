@@ -13,13 +13,14 @@ import webbrowser
 BASE = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((BASE/"plataforma.json").read_text(encoding="utf8"))
 CURSO = CONFIG["curso"]
-MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes", "4": "documentos"}
+MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes", "4": "documentos", "5": "consultas"}
 ARCHIVOS = {"fuentes":"centro/fuentes.py", "explorar":"explorar.py",
             "inicio":"muestras/inicio.json", "csv":"fuentes/talleres.csv",
             "indice":"fuentes/indice.json", "texto":"fuentes/politicas.txt"}
 ARCHIVOS.update(normalizacion="centro/normalizacion.py", limpiar="limpiar.py", turno02="fuentes/turno.csv")
 ARCHIVOS.update(lotes="centro/lotes.py", validar="validar.py", reenvio03="fuentes/reenvio.csv")
 ARCHIVOS.update(documentos="centro/documentos.py", documentar="documentar.py")
+ARCHIVOS.update(consultas="centro/consultas.py", consultar="consultar.py")
 for nombre in ("__init__", "agenda", "colecciones", "tareas", "archivos", "boveda", "contrato"):
     ARCHIVOS[nombre] = f"centro/{nombre}.py"
 for unidad in MODULOS:

@@ -213,3 +213,56 @@ Hay ocho laboratorios, desde labs/04.1.py hasta labs/04.8.py, y un desafío en l
     python3 comprobar.py lab 04.1
 
 Guarda el proyecto. En la unidad 05 podrás consultar las condiciones del taller sin duplicar su política ni su precio. La colección se construye en memoria y se exportará en la unidad 06.
+
+## Unidad 05 · Consultar el catálogo
+
+Ana busca un taller virtual de nivel inicial para dos personas. Tiene 500 MXN para el grupo. ¿Dónde hay lugares y qué opción puede pagar?
+
+### Continúa tu proyecto
+
+Usa Python 3.11 o posterior y la biblioteca estándar. Si vienes del ZIP de la unidad 04, descarga el de la 05 desde Práctica y extráelo en una carpeta nueva. Copia tus archivos `fuentes.py`, `normalizacion.py`, `lotes.py` y `documentos.py` de centro a la nueva carpeta centro, o usa los cuatro módulos de referencia incluidos en el ZIP. Conserva tu carpeta anterior y su historial por separado.
+
+Si trabajas con el repositorio clonado, completa primero las unidades 01 a 04. En la raíz del proyecto comprueba tus cuatro entregas. Para la vista previa local ajusta el origen al de la página. En la plataforma publicada puedes omitir `--origen` y su valor.
+
+    python3 comprobar.py 1
+    python3 comprobar.py 2
+    python3 comprobar.py 3
+    python3 comprobar.py 4
+    python3 validar.py catalogo
+    python3 documentar.py coleccion
+    python3 visualizer/server.py --unidad 05 --origen http://127.0.0.1:5405
+
+Abre el enlace privado que imprime la terminal y déjala abierta. Trabaja en otra terminal en la misma carpeta.
+
+### Tres retos y una misión
+
+En `centro/consultas.py` la función `cargar` ya devuelve las fichas aceptadas y los documentos. Completa los cuatro bloques marcados conservando los delimitadores. Devuelve datos, deja la impresión para `consultar.py` y usa `exigir` para indicar errores con ValueError. Las consultas dejan las fuentes y los cupos intactos.
+
+1. **El pedido de Ana**. `criterios` devuelve la tupla de modalidad, nivel y personas. Exige cadenas con contenido y límpialas con `texto` en modo etiqueta. Acepta nombres de niveles nuevos. Personas debe ser un entero positivo. Rechaza los booleanos en todas las cantidades.
+2. **Talleres con cupo**. `buscar` valida los criterios antes de recorrer las aceptadas una sola vez. Devuelve una lista de fichas completas en el orden recibido. Incluye cada coincidencia de ambas etiquetas con cupos suficientes para todo el grupo. La lista puede estar vacía.
+3. **Una cotización por ID**. `cotizar` recibe las aceptadas, un código de texto, personas y presupuesto entero no negativo para todo el grupo. Normaliza con `codigo_taller` y exige un único registro con `unico`. Devuelve `id`, `personas`, `precio_mxn` y `total_mxn`. Incluye los booleanos independientes `disponible` y `en_presupuesto`, incluso si faltan plazas. En ambos límites la igualdad cuenta.
+4. **Dos opciones para Ana**. `consultar_catalogo` recibe las dos listas preparadas, modalidad, nivel, personas y presupuesto. Valida el límite aunque falten opciones. Usa buscar y cotizar. Devuelve `opciones` con los diccionarios de `cotizacion` y `politica` completas de cada taller con cupo y `recomendadas` con los ID que también cumplen el presupuesto. Ambas listas respetan el orden del catálogo. Exige una única política por `taller_id` para cada opción.
+
+    python3 consultar.py criterios VIRTUAL Inicial 2
+    python3 comprobar.py 5.1
+    python3 consultar.py buscar virtual inicial 2
+    python3 comprobar.py 5.2
+    python3 consultar.py cotizar t02 2 500
+    python3 consultar.py cotizar T04 2 500
+    python3 comprobar.py 5.3
+    python3 consultar.py consulta virtual inicial 2 500
+    python3 consultar.py consulta presencial inicial 2 200
+    python3 comprobar.py 5
+
+T01 cuesta 360 MXN para dos y T02 cuesta 600 MXN. Ambos tienen plazas. Con 500 MXN solo T01 entra en el presupuesto. La segunda consulta recupera T03 y la política de Materiales de la tarea 81.
+
+Completa `prueba_consultas.py` y ejecútala con `python3 prueba_consultas.py`. Compara 599 con 600 MXN y explica qué pasó con T02. Esta prueba se revisa por separado.
+
+### Laboratorios opcionales
+
+Practica con `labs/05.1.py` a `labs/05.8.py` y el desafío `labs/extra05.py`. Para comprobar el primero ejecuta
+
+    python3 labs/05.1.py
+    python3 comprobar.py lab 05.1
+
+Guarda la entrega. En la unidad 06 exportarás el catálogo y sus documentos y revisarás el balance del lote.
