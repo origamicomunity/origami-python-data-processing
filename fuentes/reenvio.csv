@@ -1,0 +1,6 @@
+id,nombre,modalidad,nivel,precio_mxn,cupos,nota
+T03,Datos,presencial,inicial,100,08,Primera ficha
+T07,SQL,virtual,inicial,0,2.5,Cifra por revisar
+" t03 ",Datos,presencial,inicial,100,12,Repetido
+T08,"   ",virtual,inicial,90,-1,Revisar dos campos
+" t07 ",SQL,virtual,inicial,0,0,Corrección

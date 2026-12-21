@@ -118,3 +118,49 @@ En una segunda terminal usa la misma carpeta. Edita los cuatro bloques de `centr
 Completa `prueba_normalizacion.py` y ejecuta `python3 prueba_normalizacion.py`. Esta explicación se revisa aparte. Para practicar con otro caso resuelve `labs/02.1.py` y ejecuta `python3 comprobar.py lab 02.1`. Hay ocho laboratorios y un desafío extra02.
 
 Guarda tus archivos y las fuentes intactas. En la unidad 03 vas a decidir qué hacer con el cupo negativo de T05 y el nombre vacío de T06.
+
+## Unidad 03 · Validar por lotes
+
+En la unidad anterior dejaste el cupo negativo de T05 y el nombre vacío de T06 a la vista. Ahora decide qué fichas llegan al catálogo y explica cada rechazo sin modificar el CSV.
+
+### Recupera tu proyecto
+
+Si usas el repositorio, conserva los módulos que completaste en las unidades 01 y 02. Si usas la descarga de la unidad 03, extrae procesamiento-03.zip en una carpeta nueva. Copia solo centro/fuentes.py y centro/normalizacion.py de tu entrega anterior o usa los módulos de referencia incluidos en el ZIP. Deja la carpeta .curso en la entrega anterior.
+
+Detén el servidor anterior con Ctrl+C. Desde la carpeta nueva comprueba la base y abre el enlace privado generado por el último comando. Ajusta el origen si tu guía local usa otro puerto. Para la guía publicada omite --origen y su dirección.
+
+    python3 comprobar.py 1
+    python3 comprobar.py 2
+    python3 limpiar.py catalogo
+    python3 visualizer/server.py --unidad 03 --origen http://127.0.0.1:5403
+
+### Tres retos y una misión
+
+Abre otra terminal en la misma carpeta y edita los cuatro bloques de centro/lotes.py. Conserva los marcadores. Python 3.11 o posterior y la biblioteca estándar son suficientes.
+
+1. **Reglas de una ficha**. motivos(datos) recibe los datos normalizados. Devuelve una lista nueva con todos los problemas. Revisa nombre, modalidad y nivel vacíos y después precio_mxn y cupos ausentes (None) o menores que cero. En ese orden, añade «Falta nombre», «Falta modalidad», «Falta nivel», «Falta precio_mxn» o «Falta cupos» por ausencia y «Negativo en precio_mxn» o «Negativo en cupos» por signo. Un cero es válido.
+2. **Una decisión con evidencia**. revisar(entrada) normaliza una sola fila. Ante ValueError llama al auxiliar rechazar con la entrada y una lista que contenga el mensaje de la excepción. Si se pudo normalizar, usa motivos y devuelve el rechazo completo si hay problemas. Si la lista está vacía devuelve el par ("aceptadas", ficha).
+3. **Un generador por lote**. recorrer(entradas) usa yield para dar una decisión por fila. Reserva en un conjunto local solo los ID ya admitidos. Si otra ficha válida repite un ID normalizado, genera un rechazo con el único motivo «ID duplicado». Una corrección puede entrar si la versión anterior había fallado.
+4. **Seis filas bajo control**. validar_lote(entradas) consume el generador una vez, cuenta recibidas y agrega cada ficha a su destino. Devuelve un diccionario con recibidas (entero), aceptadas y rechazadas (listas en orden de llegada). Un lote vacío también tiene informe.
+
+    python3 validar.py reglas
+    python3 comprobar.py 3.1
+    python3 validar.py fila
+    python3 comprobar.py 3.2
+    python3 validar.py pasos
+    python3 comprobar.py 3.3
+    python3 validar.py catalogo
+    python3 validar.py reenvio
+    python3 validar.py repetir
+    python3 comprobar.py 3
+
+En talleres.csv deben quedar T01, T02, T03 y T04. Justifica los rechazos de los registros 5 y 6. En reenvio.csv hay cinco filas, dos admisiones y tres rechazos. La fila 4 tiene dos problemas. La tarea 81 todavía encuentra T03 y POL-D v02 en el catálogo.
+
+Completa prueba_lotes.py y ejecuta `python3 prueba_lotes.py`. Esta explicación se revisa aparte. Invierte el reenvío en memoria y comprueba qué T03 prevalece. Conserva las fuentes y el proyecto para la unidad 04.
+
+### Laboratorios opcionales
+
+Hay ocho archivos desde labs/03.1.py hasta labs/03.8.py y un desafío en labs/extra03.py. Para probar el primero usa
+
+    python3 labs/03.1.py
+    python3 comprobar.py lab 03.1

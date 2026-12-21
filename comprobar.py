@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf-8"))
-MODULOS = {"1": "fuentes", "2": "normalizacion"}
+MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes"}
 PASOS = {u: (u+".1", u+".2", u+".3", u) for u in MODULOS}
 ARCHIVOS = {"fuentes":"centro/fuentes.py", "explorar":"explorar.py",
             "inicio":"muestras/inicio.json", "csv":"fuentes/talleres.csv",
@@ -18,6 +18,7 @@ ARCHIVOS = {"fuentes":"centro/fuentes.py", "explorar":"explorar.py",
 for nombre in ("__init__", "agenda", "colecciones", "tareas", "archivos", "boveda", "contrato"):
     ARCHIVOS[nombre] = f"centro/{nombre}.py"
 NUEVOS = {"normalizacion":"centro/normalizacion.py", "limpiar":"limpiar.py", "turno02":"fuentes/turno.csv"}
+LOTES = {"lotes":"centro/lotes.py", "validar":"validar.py", "reenvio03":"fuentes/reenvio.csv"}
 
 
 def copiar(copia, archivos):
@@ -57,6 +58,22 @@ def probar(copia, paso, lab):
         if salida != LABS[lab]:
             raise ValueError(f"Esperaba {LABS[lab]!r}. Recibí {salida[:180]!r}.")
         return
+    if paso.startswith("3"):
+        if ejecutar(copia,"pruebas_lotes.py",paso):
+            raise ValueError("Devuelve tus decisiones y deja la impresión para validar.py.")
+        if paso == "3":
+            salida = ejecutar(copia,"validar.py","catalogo")
+            if salida != ("6 recibidas · 4 aceptadas · 2 rechazadas\nCatálogo · T01, T02, T03, T04\n"
+                          "talleres.csv · registro 5 · Negativo en cupos\ntalleres.csv · registro 6 · Falta nombre\n"
+                          "#81 · T03 · 8 cupos · POL-D v02"):
+                raise ValueError("Revisa el balance del catálogo, ambos rechazos y la relación con la tarea 81.")
+            reenvio = ejecutar(copia,"validar.py","reenvio").splitlines()
+            if (reenvio[:2] != ["5 recibidas · 2 aceptadas · 3 rechazadas", "Catálogo · T03, T07"]
+                    or len(reenvio)!=5 or "cupos" not in reenvio[2]
+                    or reenvio[3:] != ["reenvio.csv · registro 3 · ID duplicado",
+                                      "reenvio.csv · registro 4 · Falta nombre / Negativo en cupos"]):
+                raise ValueError("Revisa el reenvío. T07 puede volver corregido y T03 ya fue admitido.")
+        return
     if paso.startswith("2"):
         if ejecutar(copia,"pruebas_normalizacion.py",paso):
             raise ValueError("Devuelve resultados y deja la impresión para limpiar.py.")
@@ -86,11 +103,13 @@ def main(args):
     unidad = args[0].split(".")[0] if args else ""
     pasos_unidad = PASOS.get(unidad, ())
     if not lab and (len(args)!=1 or args[0] not in (*pasos_unidad,"entorno")):
-        raise ValueError("Usa python comprobar.py entorno, 1.1, 1.2, 1.3, 1, 2.1, 2.2, 2.3, 2 o lab 02.1 … 02.8 / extra02.")
+        raise ValueError("Usa python comprobar.py entorno, 1.1, 1.2, 1.3, 1, 2.1, 2.2, 2.3, 2, 3.1, 3.2, 3.3, 3 o lab 03.1 … 03.8 / extra03.")
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.is_file() else {}
     with TemporaryDirectory() as d:
         copia=Path(d)
         archivos = ARCHIVOS | NUEVOS if unidad == "2" else ARCHIVOS
+        if unidad == "3":
+            archivos = ARCHIVOS | {"normalizacion": NUEVOS["normalizacion"]} | LOTES
         if lab:
             archivos = {lab:"labs/"+lab+".py"}
         huellas=copiar(copia,archivos)

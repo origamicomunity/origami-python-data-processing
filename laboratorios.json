@@ -16,5 +16,14 @@
   "02.6": "None\n0\n-3",
   "02.7": "3\nRevisar cupos\n-4",
   "02.8": "T04 1 Web 01",
-  "extra02": "0\nPendiente\nRevisar cantidad"
+  "extra02": "0\nPendiente\nRevisar cantidad",
+  "03.1": "aceptar\nrevisar\naceptar",
+  "03.2": "falta\nválido\nnegativo",
+  "03.3": "A\n['B', 'C']\nfin",
+  "03.4": "4\n[6, 8]",
+  "03.5": "4\nrevisar\n0",
+  "03.6": "nuevo\nnuevo\nrepetido\nrepetido",
+  "03.7": "lote.csv 12\nlote.csv 7",
+  "03.8": "5 3 2\nTrue",
+  "extra03": "A negativo\nA aceptado\nB aceptado\nA duplicado"
 }
