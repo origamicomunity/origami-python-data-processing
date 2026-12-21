@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf-8"))
-MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes"}
+MODULOS = {"1": "fuentes", "2": "normalizacion", "3": "lotes", "4": "documentos"}
 PASOS = {u: (u+".1", u+".2", u+".3", u) for u in MODULOS}
 ARCHIVOS = {"fuentes":"centro/fuentes.py", "explorar":"explorar.py",
             "inicio":"muestras/inicio.json", "csv":"fuentes/talleres.csv",
@@ -19,6 +19,7 @@ for nombre in ("__init__", "agenda", "colecciones", "tareas", "archivos", "boved
     ARCHIVOS[nombre] = f"centro/{nombre}.py"
 NUEVOS = {"normalizacion":"centro/normalizacion.py", "limpiar":"limpiar.py", "turno02":"fuentes/turno.csv"}
 LOTES = {"lotes":"centro/lotes.py", "validar":"validar.py", "reenvio03":"fuentes/reenvio.csv"}
+DOCUMENTOS = {"documentos":"centro/documentos.py", "documentar":"documentar.py"}
 
 
 def copiar(copia, archivos):
@@ -57,6 +58,18 @@ def probar(copia, paso, lab):
         salida = ejecutar(copia,"labs/"+lab+".py")
         if salida != LABS[lab]:
             raise ValueError(f"Esperaba {LABS[lab]!r}. Recibí {salida[:180]!r}.")
+        return
+    if paso.startswith("4"):
+        if ejecutar(copia, "pruebas_documentos.py", paso):
+            raise ValueError("Devuelve las fichas y deja la impresión para documentar.py.")
+        if paso == "4":
+            salida = ejecutar(copia, "documentar.py", "tarea", "81")
+            if salida != ("4 documentos preparados\n#81 · T03 · POL-D v02\n"
+                          "politicas.txt · línea 3 · Materiales\nTrae tu computadora.\n"
+                          "El taller incluye los datos de práctica."):
+                raise ValueError("Comprueba la relación de la tarea 81 con Materiales y sus dos instrucciones.")
+            if ejecutar(copia,"documentar.py","tarea","72") != "4 documentos preparados\n#72 · Sin taller · Sin política asignada":
+                raise ValueError("La tarea 72 no tiene taller. Conserva la colección sin asignarle política.")
         return
     if paso.startswith("3"):
         if ejecutar(copia,"pruebas_lotes.py",paso):
@@ -103,13 +116,15 @@ def main(args):
     unidad = args[0].split(".")[0] if args else ""
     pasos_unidad = PASOS.get(unidad, ())
     if not lab and (len(args)!=1 or args[0] not in (*pasos_unidad,"entorno")):
-        raise ValueError("Usa python comprobar.py entorno, 1.1, 1.2, 1.3, 1, 2.1, 2.2, 2.3, 2, 3.1, 3.2, 3.3, 3 o lab 03.1 … 03.8 / extra03.")
+        raise ValueError("Usa python comprobar.py entorno, un reto (por ejemplo 4.1), una misión (1 a 4) o lab 04.1 … 04.8 / extra04.")
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.is_file() else {}
     with TemporaryDirectory() as d:
         copia=Path(d)
         archivos = ARCHIVOS | NUEVOS if unidad == "2" else ARCHIVOS
         if unidad == "3":
             archivos = ARCHIVOS | {"normalizacion": NUEVOS["normalizacion"]} | LOTES
+        if unidad == "4":
+            archivos = ARCHIVOS | {"normalizacion": NUEVOS["normalizacion"], "lotes": LOTES["lotes"]} | DOCUMENTOS
         if lab:
             archivos = {lab:"labs/"+lab+".py"}
         huellas=copiar(copia,archivos)

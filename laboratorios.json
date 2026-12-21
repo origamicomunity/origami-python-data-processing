@@ -25,5 +25,14 @@
   "03.6": "nuevo\nnuevo\nrepetido\nrepetido",
   "03.7": "lote.csv 12\nlote.csv 7",
   "03.8": "5 3 2\nTrue",
-  "extra03": "A negativo\nA aceptado\nB aceptado\nA duplicado"
+  "extra03": "A negativo\nA aceptado\nB aceptado\nA duplicado",
+  "04.1": "Lista de espera",
+  "04.2": "2\n02",
+  "04.3": "8\nausente",
+  "04.4": "vacío\n'  DNI'",
+  "04.5": "guia.json 2\nsala.txt 7",
+  "04.6": "B DOC-2\nA DOC-1",
+  "04.7": "nueva\nnueva\nrepetida",
+  "04.8": "POL-D\nsin taller\nrevisar",
+  "extra04": "L1 G-A 01 Presenta tu pase.\nL2 G-B 02 Presenta tu pase.\n2 1"
 }

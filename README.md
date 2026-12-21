@@ -164,3 +164,52 @@ Hay ocho archivos desde labs/03.1.py hasta labs/03.8.py y un desafío en labs/ex
 
     python3 labs/03.1.py
     python3 comprobar.py lab 03.1
+
+## Unidad 04 · Preparar documentos
+
+La tarea 81 necesita saber qué llevar al taller T03. Los cuatro talleres admitidos comparten tres pasajes de politicas.txt. Prepara una ficha de cada política que permita verificar su edición y regresar al encabezado original.
+
+### Continúa con tu entrega
+
+Si usas el repositorio, conserva los tres módulos que completaste en las unidades anteriores. Si descargaste procesamiento-04.zip, extrae el ZIP en una carpeta nueva. Copia centro/fuentes.py, centro/normalizacion.py y centro/lotes.py desde tu entrega de la unidad 03 o usa los módulos de referencia incluidos en el ZIP. Conserva la carpeta anterior y deja allí .curso.
+
+Detén el servidor anterior con Ctrl+C. Desde la carpeta que contiene comprobar.py ejecuta los siguientes pasos con Python 3.11 o posterior. Ajusta el origen si tu guía local utiliza otro puerto. Para la guía publicada omite --origen y la dirección.
+
+    python3 comprobar.py 1
+    python3 comprobar.py 2
+    python3 comprobar.py 3
+    python3 validar.py catalogo
+    python3 explorar.py rastrear 81
+    python3 visualizer/server.py --unidad 04 --origen http://127.0.0.1:5404
+
+Abre el enlace privado de la terminal y déjala abierta.
+
+### Tres retos y una misión
+
+Trabaja en una segunda terminal en la misma carpeta. Completa los cuatro bloques de centro/documentos.py sin borrar los marcadores. Las fuentes no se modifican.
+
+1. **La sección exacta**. localizar(secciones, titulo) devuelve la entrada de ese encabezado, con su archivo, línea y texto intactos. Usa exigir para lanzar ValueError si falta la clave exacta o si el texto contiene únicamente blancos. Usa strip solo para la comprobación.
+2. **Una ficha verificable**. preparar(entrada, secciones) toma una entrada de leer_indice. Devuelve id, version y taller_id como texto, indice con archivo y posicion del JSON, fuente con archivo, seccion y linea del encabezado del TXT, y texto con todo el contenido de la sección. Crea diccionarios independientes para las dos referencias.
+3. **Cuatro documentos, tres secciones**. reunir(aceptadas, indice, secciones) devuelve una lista en el orden de las fichas aceptadas. Busca con unico una referencia por taller_id en la lista del índice. Cada par (id, version) se puede asignar una sola vez. Una sección puede compartirse. Rechaza ambigüedades con ValueError e ignora referencias ajenas al lote.
+4. **La política de cada tarea**. preparar_agenda(carpeta, tarea) recibe la ruta Path a las fuentes. Lee talleres.csv, valida el lote, lee indice.json y politicas.txt y reúne las políticas de las aceptadas. Devuelve documentos con la lista completa y politica con la ficha vinculada a la tarea por taller_id. Si taller_id es None, conserva la colección y devuelve None en politica. Si el código existe en la tarea pero falta en la colección, lanza ValueError.
+
+    python3 documentar.py seccion
+    python3 comprobar.py 4.1
+    python3 documentar.py ficha
+    python3 comprobar.py 4.2
+    python3 documentar.py coleccion
+    python3 comprobar.py 4.3
+    python3 documentar.py tarea 81
+    python3 documentar.py tarea 72
+    python3 comprobar.py 4
+
+Completa prueba_documentos.py y ejecuta `python3 prueba_documentos.py`. Esta parte se revisa por separado. Compara las tareas 49 y 63. Ambas citan Acceso y conservan ediciones propias. La 81 recupera las dos líneas de Materiales de POL-D v02 y la 72 queda sin asignación.
+
+### Laboratorios opcionales
+
+Hay ocho laboratorios, desde labs/04.1.py hasta labs/04.8.py, y un desafío en labs/extra04.py. Para ensayar el primero ejecuta
+
+    python3 labs/04.1.py
+    python3 comprobar.py lab 04.1
+
+Guarda el proyecto. En la unidad 05 podrás consultar las condiciones del taller sin duplicar su política ni su precio. La colección se construye en memoria y se exportará en la unidad 06.
