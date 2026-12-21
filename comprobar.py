@@ -10,12 +10,14 @@ from tempfile import TemporaryDirectory
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf-8"))
-PASOS = ("1.1", "1.2", "1.3", "1")
+MODULOS = {"1": "fuentes", "2": "normalizacion"}
+PASOS = {u: (u+".1", u+".2", u+".3", u) for u in MODULOS}
 ARCHIVOS = {"fuentes":"centro/fuentes.py", "explorar":"explorar.py",
             "inicio":"muestras/inicio.json", "csv":"fuentes/talleres.csv",
             "indice":"fuentes/indice.json", "texto":"fuentes/politicas.txt"}
 for nombre in ("__init__", "agenda", "colecciones", "tareas", "archivos", "boveda", "contrato"):
     ARCHIVOS[nombre] = f"centro/{nombre}.py"
+NUEVOS = {"normalizacion":"centro/normalizacion.py", "limpiar":"limpiar.py", "turno02":"fuentes/turno.csv"}
 
 
 def copiar(copia, archivos):
@@ -55,6 +57,17 @@ def probar(copia, paso, lab):
         if salida != LABS[lab]:
             raise ValueError(f"Esperaba {LABS[lab]!r}. Recibí {salida[:180]!r}.")
         return
+    if paso.startswith("2"):
+        if ejecutar(copia,"pruebas_normalizacion.py",paso):
+            raise ValueError("Devuelve resultados y deja la impresión para limpiar.py.")
+        if paso == "2":
+            salida = ejecutar(copia,"limpiar.py","turno")
+            if salida != ("#81 · turno.csv · registro 2\n' t03 ' → T03 · Datos · presencial · inicial\n"
+                          "Precio 100 MXN · cupos ' 08 ' → 8\nPOL-D v02 · Materiales"):
+                raise ValueError("Comprueba la tarea 81, el registro original, los cupos y la versión de la política.")
+            if ejecutar(copia,"limpiar.py","catalogo").splitlines()[-2:] != ["T05 · 'Edición' · cupos -2", "T06 · '' · cupos 4"]:
+                raise ValueError("Conserva los casos pendientes del catálogo para la unidad 03.")
+        return
     if ejecutar(copia,"pruebas_fuentes.py",paso):
         raise ValueError("Devuelve los datos en vez de imprimir desde centro/fuentes.py.")
     if paso=="1":
@@ -70,21 +83,25 @@ def probar(copia, paso, lab):
 
 def main(args):
     lab = args[1] if len(args)==2 and args[0]=="lab" and args[1] in LABS else None
-    if not lab and (len(args)!=1 or args[0] not in (*PASOS,"entorno")):
-        raise ValueError("Usa python comprobar.py entorno, 1.1, 1.2, 1.3, 1 o lab 01.1 … 01.8 / extra01.")
+    unidad = args[0].split(".")[0] if args else ""
+    pasos_unidad = PASOS.get(unidad, ())
+    if not lab and (len(args)!=1 or args[0] not in (*pasos_unidad,"entorno")):
+        raise ValueError("Usa python comprobar.py entorno, 1.1, 1.2, 1.3, 1, 2.1, 2.2, 2.3, 2 o lab 02.1 … 02.8 / extra02.")
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.is_file() else {}
     with TemporaryDirectory() as d:
         copia=Path(d)
-        archivos={lab:"labs/"+lab+".py"} if lab else ARCHIVOS
+        archivos = ARCHIVOS | NUEVOS if unidad == "2" else ARCHIVOS
+        if lab:
+            archivos = {lab:"labs/"+lab+".py"}
         huellas=copiar(copia,archivos)
         if args==["entorno"]:
             entorno(copia)
             print("✓ Knowledge Vault listo. La tarea 81 apunta a T03 y la 72 no tiene taller.")
             return 0
         if not lab:
-            copiar(copia, {"pruebas":"pruebas_fuentes.py"})
-        huella=huellas.pop(lab or "fuentes")
-        pasos=("lab-"+lab,) if lab else PASOS[:PASOS.index(args[0])+1]
+            copiar(copia, {"pruebas":f"pruebas_{MODULOS[unidad]}.py"})
+        huella=huellas.pop(lab or MODULOS[unidad])
+        pasos=("lab-"+lab,) if lab else pasos_unidad[:pasos_unidad.index(args[0])+1]
 
         def anotar(paso, fallo):
             registro[paso] = dict(ok=not fallo, huella=huella, dependencias=huellas,

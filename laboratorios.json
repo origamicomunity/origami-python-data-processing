@@ -7,5 +7,14 @@
   "01.6": "1 Acceso\n3 Cupos",
   "01.7": "plazas.csv 7 05",
   "01.8": "Revisar 2",
-  "extra01": "T08 6\nT20 Sin documento"
+  "extra01": "T08 6\nT20 Sin documento",
+  "02.1": "0100 100",
+  "02.2": "Datos con IA",
+  "02.3": "IA en SQL\ninicial",
+  "02.4": "T09 03",
+  "02.5": "T01 True\nT8 False\nT03b False",
+  "02.6": "None\n0\n-3",
+  "02.7": "3\nRevisar cupos\n-4",
+  "02.8": "T04 1 Web 01",
+  "extra02": "0\nPendiente\nRevisar cantidad"
 }

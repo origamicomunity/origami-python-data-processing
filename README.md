@@ -79,3 +79,42 @@ Hay ocho laboratorios, del 01.1 al 01.8, y un desafío extra01. La prueba contra
 ### Qué conservar
 
 Guarda tu carpeta de trabajo para la unidad 02. Los seis registros se inspeccionan tal como llegaron, incluidos el cupo negativo y el nombre vacío. Reconocer una fuente aún no aprueba sus datos.
+
+## Unidad 02 · Normalizar sin inventar
+
+La tarea 81 sigue apuntando a T03. Busca el segundo registro de `fuentes/turno.csv`. ¿Por qué puedes convertir sus cupos en 8 y necesitas conservar el cero del código y de la versión 02?
+
+### Continúa con tu proyecto
+
+Si trabajas desde el repositorio, termina los cuatro bloques de `centro/fuentes.py` de la unidad 01. Si usas la descarga de la unidad 02, extrae `procesamiento-02.zip` en otra carpeta y copia allí únicamente tu `centro/fuentes.py` anterior o utiliza el lector de referencia incluido. Deja guardada tu entrega anterior. No copies `.curso`.
+
+Detén el servidor anterior con Ctrl+C y ejecuta desde la carpeta que contiene este archivo
+
+    python3 comprobar.py 1
+    python3 explorar.py rastrear 81
+    python3 visualizer/server.py --unidad 02 --origen http://127.0.0.1:5402
+
+Ajusta el origen a la dirección de tu guía local. Para la guía publicada omite la opción --origen y su dirección. Abre el enlace privado generado por el servidor y deja esa terminal abierta.
+
+### Tres retos y una misión
+
+En una segunda terminal usa la misma carpeta. Edita los cuatro bloques de `centro/normalizacion.py` y conserva los marcadores TODO. Guarda y ejecuta cada ensayo antes de comprobarlo.
+
+1. **Nombres y etiquetas**. En `texto` une las palabras con un espacio. Pasa solo las etiquetas a minúsculas. Conserva siglas, tildes y signos de los nombres.
+2. **El código del taller**. En `codigo_taller` recorta los extremos y pasa a mayúsculas. Exige T y dos dígitos ASCII en toda la cadena. Si falla, lanza ValueError. No completes códigos.
+3. **Cantidades sin suposiciones**. En `cantidad` recorta los extremos, devuelve None ante un vacío y convierte a entero únicamente los textos que cumplen `-?[0-9]+`. Para cualquier otro formato lanza ValueError con el nombre del campo. Mantén los negativos.
+4. **Dos versiones de una ficha**. En `normalizar` devuelve archivo y registro de la entrada y dos copias independientes de sus celdas. Conserva `original` intacta. En `datos` transforma id, nombre, las etiquetas modalidad y nivel y las cantidades precio_mxn y cupos. Respeta la nota y cualquier otra columna. Deja pasar los errores de formato.
+
+    python3 limpiar.py texto
+    python3 comprobar.py 2.1
+    python3 limpiar.py codigo
+    python3 comprobar.py 2.2
+    python3 limpiar.py cantidad
+    python3 comprobar.py 2.3
+    python3 limpiar.py turno
+    python3 limpiar.py catalogo
+    python3 comprobar.py 2
+
+Completa `prueba_normalizacion.py` y ejecuta `python3 prueba_normalizacion.py`. Esta explicación se revisa aparte. Para practicar con otro caso resuelve `labs/02.1.py` y ejecuta `python3 comprobar.py lab 02.1`. Hay ocho laboratorios y un desafío extra02.
+
+Guarda tus archivos y las fuentes intactas. En la unidad 03 vas a decidir qué hacer con el cupo negativo de T05 y el nombre vacío de T06.
