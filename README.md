@@ -266,3 +266,57 @@ Practica con `labs/05.1.py` a `labs/05.8.py` y el desafío `labs/extra05.py`. Pa
     python3 comprobar.py lab 05.1
 
 Guarda la entrega. En la unidad 06 exportarás el catálogo y sus documentos y revisarás el balance del lote.
+
+## Unidad 06 · Exportar y auditar
+
+Cierra Data Explorer entregando a otra persona un catálogo que pueda verificar. Usa Python 3.11 o posterior y los datos públicos de práctica.
+
+### Recupera tu entrega
+
+Si trabajaste con los ZIP de cada unidad, extrae `procesamiento-06.zip` aparte. Copia los archivos de centro que completaste en la unidad 05 sobre los equivalentes de la carpeta nueva. Son `fuentes.py`, `normalizacion.py`, `lotes.py`, `documentos.py` y `consultas.py`. También puedes utilizar las cinco referencias resueltas del ZIP. Si trabajas con el repositorio clonado, completa antes las cinco unidades.
+
+    python3 comprobar.py 1
+    python3 comprobar.py 2
+    python3 comprobar.py 3
+    python3 comprobar.py 4
+    python3 comprobar.py 5
+    python3 consultar.py consulta virtual inicial 2 500
+    python3 visualizer/server.py --unidad 06 --origen http://127.0.0.1:5406
+
+Ajusta el origen a la dirección de la guía local. En la plataforma publicada puedes omitir `--origen` y su valor. Abre el enlace privado y conserva esa terminal abierta.
+
+### Tres retos y la entrega final
+
+En otra terminal, junto a comprobar.py, trabaja en los cuatro bloques de `centro/entrega.py`. Conserva los marcadores. Usa exigir para señalar inconsistencias con ValueError. Las funciones devuelven datos y el programa exportar.py los presenta.
+
+1. **El balance de las seis filas**. `conciliar(lote)` comprueba que aceptadas y rechazadas sumen recibidas y que aparezcan todos los registros del 1 al total exactamente una vez. Devuelve los conteos enteros `recibidas`, `aceptadas`, `rechazadas` y la lista `rechazos` con archivo, registro y todos los motivos por rechazada. Exige al menos una causa por rechazo.
+2. **Un paquete para dos lectores**. `preparar(lote, documentos)` devuelve `catalogo` con archivo, registro y datos de las aceptadas proyectados sobre CAMPOS, `documentos` con las políticas completas en el mismo orden y `auditoria` con el balance de conciliar. Comprueba que los ID de taller sean únicos y que cada taller tenga exactamente una política por taller_id. Rechaza vínculos ajenos. Conserva las entradas.
+3. **Guardar y repetir**. `exportar(destino, tareas, paquete)` recibe una ruta Path. Codifica los tres textos de SALIDAS con codificar. Guarda agenda.json con guardar_agenda usando las tareas y los datos interiores de los talleres. Publica cada texto con reemplazar en su archivo JSON. Cada ejecución sustituye la versión de cada archivo. Audita el conjunto después de guardar.
+4. **Data Explorer**. `auditar(destino, tareas, paquete)` reabre la agenda con recuperar y las otras tres salidas con abrir_json. Usa comprobar_igual con el contenido esperado y el nombre sin extensión. Devuelve la consulta de consultar_catalogo sobre las fichas y políticas recuperadas para dos personas en modalidad virtual inicial con un presupuesto de 500 MXN. Si detectas una diferencia, informa del fallo y conserva los archivos.
+
+    python3 exportar.py balance
+    python3 comprobar.py 6.1
+    python3 exportar.py preparar
+    python3 comprobar.py 6.2
+    python3 exportar.py guardar
+    python3 exportar.py guardar
+    python3 comprobar.py 6.3
+    python3 exportar.py auditar
+    python3 comprobar.py 6
+
+Completa `prueba_entrega.py` y ejecuta `python3 prueba_entrega.py`. Explica por qué alterar un precio en una copia temporal puede dejar intacto el balance. Este ensayo se revisa por separado.
+
+### Tu ZIP final
+
+El comprobador trabaja en una copia temporal. Para preparar la entrega real con las salidas de tu carpeta ejecuta
+
+    python3 exportar.py entregar
+
+Busca `data-explorer.zip` junto a comprobar.py. Si el nombre está ocupado, se añade un número. Incluye los módulos necesarios, las fuentes públicas, la agenda de ejemplo, los cuatro JSON verificados y la guía `ENTREGA.md`. Revisa las muestras antes de compartirlas. Extrae el ZIP en una carpeta nueva, sigue esa guía y conserva la entrega para reutilizar las consultas y los documentos.
+
+### Laboratorios opcionales
+
+Hay ocho prácticas en `labs/06.1.py` a `labs/06.8.py` y un desafío en `labs/extra06.py`. Para ensayar el primero ejecuta
+
+    python3 labs/06.1.py
+    python3 comprobar.py lab 06.1
