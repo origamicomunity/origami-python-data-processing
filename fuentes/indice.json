@@ -1,0 +1,8 @@
+{
+  "documentos": [
+    {"id": "POL-D", "taller_id": "T03", "version": "02", "seccion": "Materiales"},
+    {"id": "POL-A", "taller_id": "T02", "version": "01", "seccion": "Acceso"},
+    {"id": "POL-P", "taller_id": "T01", "version": "03", "seccion": "Acceso"},
+    {"id": "POL-W", "taller_id": "T04", "version": "01", "seccion": "Lista de espera"}
+  ]
+}

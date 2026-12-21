@@ -1,0 +1,7 @@
+id,nombre,modalidad,nivel,precio_mxn,cupos,nota
+T01,Python,virtual,inicial,180,5,Práctica guiada
+T02,Agentes,virtual,inicial,300,6,Proyecto
+T03,Datos,presencial,inicial,100,08,"Diseño, análisis y gráficos"
+T04,Web,virtual,inicial,100,1,Clínica
+T05,Edición,presencial,inicial,200,-2,Revisar cupos
+T06,,virtual,inicial,250,4,Nombre pendiente
